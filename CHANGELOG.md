@@ -26,6 +26,14 @@ release. For complete commit-level details and contributor information, see the
   area and normal with which the traction is applied are second-order
   accurate (#755). The default is unchanged. On foam-extend it does not
   support processor or cyclic patches (the run stops).
+- `logStrain` mechanical constitutive law: a finite-strain composite that
+  drives a small-strain sub-law with the elastic logarithmic strain, by the
+  exponential-map return mapping of Eterovic and Bathe and of Simo, ported
+  from the logarithmic strain laws of Andrew Whelan. `linearElastic` (Hencky
+  elasticity) and `linearElasticMisesPlastic` (finite-strain J2 plasticity)
+  can be used as sub-laws, through a new `evaluateElasticPredictor` interface.
+  `Test-logStrainMechanicalConstitutiveLaw` checks it at a material point,
+  including simple shear against `neoHookeanElasticMisesPlastic`.
 - Cardiac elastodynamics benchmark tutorials of Aróstica et al. (2025),
   `tutorials/solids/hyperelasticity/ArosticaEtAl2025`: `benchmark1`, an
   idealised left ventricle (steps 0A, 0B, 1 and the blinded 2A to 2C) on an
