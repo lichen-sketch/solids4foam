@@ -422,6 +422,13 @@ release. For complete commit-level details and contributor information, see the
 
 ### Changed
 
+- `foamPetscSnesHelper` is split into `petscSnesSystem` (the residual,
+  Jacobian and solver hooks of a nonlinear system), `foamPetscSnesSolver`
+  (the SNES object, vectors and options) and `foamPetscMeshAssembly` (the
+  numbering and matrix assembly for one mesh). The helper keeps its
+  interface and its behaviour, so the models that use it are unchanged; a
+  class can now customise the SNES object by overriding
+  `customiseSolver(SNES)`.
 - `womersleyTube` verification (`verification/Allverify --reuse`): a stored
   run is now reused only if, in addition to the case and tutorial files, the
   time schedule, the case inputs as the driver writes them and the content of
@@ -824,6 +831,12 @@ release. For complete commit-level details and contributor information, see the
 
 ### Fixed
 
+- The PETSc SNES solution vector of `linearGeometryTotalDisplacement` and
+  `nonLinearGeometryTotalLagrangianTotalDisplacement` is seeded from the
+  displacement (and pressure) on every time step, not only after a
+  predictor, so that initial conditions, restarts and fields set from
+  outside (e.g. fluid-solid mesh motion) are no longer overwritten by a stale
+  solution vector; on a restart the vector was zero.
 - `womersleyTube`: the initial solid displacement on the `interface` and
   `outer` patches read the face centres through a dangling reference to a
   temporary, which intermittently gave NaN or wrong values and stopped the
